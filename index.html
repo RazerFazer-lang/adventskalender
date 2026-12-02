@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081230">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Für Niki">
+  <title>Für Niki ❄ Adventskalender</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Himmel: Verlauf, Nordlichter, Sterne -->
+  <div class="sky" aria-hidden="true">
+    <div class="aurora">
+      <span class="a1"></span><span class="a2"></span><span class="a3"></span>
+    </div>
+    <canvas id="stars"></canvas>
+    <div class="hearth-glow"></div>
+  </div>
+
+  <main id="app">
+    <svg class="lights" id="lights" aria-hidden="true"></svg>
+
+    <header class="hero">
+      <p class="hero-kicker">Adventskalender 2026</p>
+      <h1 class="hero-title">Für Niki</h1>
+      <p class="hero-sub">24 Türchen für meinen liebsten Menschen auf der Welt</p>
+      <p class="hero-today" id="todayLine"></p>
+      <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    </header>
+
+    <section class="calendar" id="calendar" aria-label="Die 24 Türchen"></section>
+
+    <footer class="village" aria-hidden="true">
+      <p class="village-love">hab dich lieb mausi &lt;3</p>
+      <svg id="village" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"></svg>
+    </footer>
+  </main>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- Intro mit Briefumschlag -->
+  <div class="intro" id="intro">
+    <div class="intro-inner">
+      <p class="intro-line l1">Hey Mausi …</p>
+      <p class="intro-line l2">da ist Post für dich ✨</p>
+      <button class="envelope" id="envelope" aria-label="Brief öffnen">
+        <span class="env-back"></span>
+        <span class="env-letter">
+          <span class="env-letter-title">Für Niki</span>
+          <span class="env-letter-sub">Dein Adventskalender</span>
+          <span class="env-letter-heart">♥</span>
+        </span>
+        <span class="env-pocket"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></span>
+      </button>
+      <p class="intro-hint" id="introHint">Tipp auf das Siegel</p>
+    </div>
+  </div>
+
+  <!-- Türchen-Fenster -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-inner" id="modalInner"></div>
+    <button class="modal-close" id="modalClose" aria-label="Schließen">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <button class="sound-btn" id="soundBtn" aria-label="Musik an oder aus">
+    <svg class="ic-on" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+    <svg class="ic-off" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+  </button>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
